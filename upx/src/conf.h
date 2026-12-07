@@ -339,7 +339,8 @@ private:
 
 
 // magic constants for patching
-#define UPX_MAGIC_LE32          0x21585055      /* "UPX!" */
+// #define UPX_MAGIC_LE32          0x21585055      /* "UPX!" */
+#define UPX_MAGIC_LE32          0x214D4A41      /* "AJM!" */
 #define UPX_MAGIC2_LE32         0xD5D0D8A1
 
 

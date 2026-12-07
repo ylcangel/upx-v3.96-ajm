@@ -66,7 +66,11 @@ protected:
 
     virtual bool checkCompressionRatio(unsigned, unsigned) const;
 
+    ///////////////////////////////////////////////
+    virtual void setXorKey(unsigned char key);
+    virtual unsigned char getXorKey();
     virtual void decryptAblock(unsigned char* buf, unsigned int len);
+    ///////////////////////////////////////////////
 
 protected:
     struct Extent {
@@ -81,6 +85,9 @@ protected:
         unsigned &c_adler, unsigned &u_adler,
         bool first_PF_X, unsigned szb_info, bool is_rewrite = false);
 
+    ///////////////////////////////////////////////
+    unsigned char xor_key;
+    ///////////////////////////////////////////////
     int exetype;
     unsigned blocksize;
     unsigned progid;              // program id

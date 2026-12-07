@@ -447,10 +447,18 @@ void PackUnix::packExtent(
 }
 
 ///////////////////////////////////////////////////////////////////////
+void PackUnix::setXorKey(unsigned char key) {
+    xor_key = key;
+}
+
+unsigned char PackUnix::getXorKey() {
+    return xor_key;
+}
+
 void PackUnix::decryptAblock(unsigned char* buf, unsigned int len) {
     upx_byte* p = (upx_byte*) buf;
     for (unsigned int i = 0; i < len; i++) {
-        *p++ ^= 0x50;
+        *p++ ^= xor_key;
     }
 }
 ///////////////////////////////////////////////////////////////////////

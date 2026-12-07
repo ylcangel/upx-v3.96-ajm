@@ -5407,6 +5407,7 @@ void PackLinuxElf32::unpack(OutputFile *fo)
     decompress(ibuf, (upx_byte *)ehdr, false);
     ///////////////////////////////////////////////
     /////主动解密第一个块，用于通过校验，当然你注释掉下面的两个校验也可以
+    setXorKey(*&u[0] ^ 0x7f);
     decryptAblock((unsigned char*) &u[0], ph.u_len);
     ///////////////////////////////////////////////
     if (ehdr->e_type   !=ehdri.e_type
